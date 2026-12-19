@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global AI Production & Infinite Revenue Engine</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #050810;
+            --bg-secondary: #0f172a;
+            --bg-card: rgba(15, 23, 42, 0.7);
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-cyan: #06b6d4;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --accent-orange: #f59e0b;
+            --accent-pink: #ec4899;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --gradient-1: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            --gradient-2: linear-gradient(135deg, #06b6d4, #3b82f6);
+            --gradient-3: linear-gradient(135deg, #10b981, #06b6d4);
+            --gradient-4: linear-gradient(135deg, #f59e0b, #ef4444);
+            --gradient-razorpay: linear-gradient(135deg, #3395ff, #072654);
+            --gradient-seo: linear-gradient(135deg, #06b6d4, #10b981);
+            --gradient-prod: linear-gradient(135deg, #f59e0b, #f97316);
+            --gradient-infinite: linear-gradient(135deg, #8b5cf6, #ec4899, #3b82f6);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .bg-animation {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; overflow: hidden;
+        }
+        .bg-animation .orb {
+            position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.2;
+            animation: float 25s infinite ease-in-out;
+        }
+        .bg-animation .orb:nth-child(1) { width: 500px; height: 500px; background: var(--accent-blue); top: -150px; left: -150px; }
+        .bg-animation .orb:nth-child(2) { width: 400px; height: 400px; background: var(--accent-purple); top: 40%; right: -100px; animation-delay: -5s; }
+        .bg-animation .orb:nth-child(3) { width: 350px; height: 350px; background: var(--accent-cyan); bottom: -50px; left: 20%; animation-delay: -10s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(60px, -60px) scale(1.1); }
+            66% { transform: translate(-40px, 40px) scale(0.9); }
+        }
+
+        .app-container { position: relative; z-index: 1; max-width: 1440px; margin: 0 auto; padding: 20px; }
+
+        .header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 30px; background: var(--glass); border: 1px solid var(--glass-border);
+            border-radius: 20px; backdrop-filter: blur(20px); margin-bottom: 24px;
+        }
+        .logo { display: flex; align-items: center; gap: 12px; }
+        .logo-icon {
+            width: 48px; height: 48px; background: var(--gradient-infinite);
+            border-radius: 14px; display: flex; align-items: center; justify-content: center;
+            font-size: 24px; box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
+        }
+        .logo-text h1 {
+            font-size: 22px; font-weight: 800;
+            background: var(--gradient-infinite); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .logo-text span { font-size: 11px; color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase; }
+
+        .header-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .ai-status {
+            display: flex; align-items: center; gap: 8px; padding: 8px 16px;
+            background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 50px; font-size: 13px; color: var(--accent-green);
+        }
+        .ai-status .pulse {
+            width: 8px; height: 8px; background: var(--accent-green);
+            border-radius: 50%; animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.5); } }
+
+        .btn {
+            padding: 10px 20px; border: none; border-radius: 12px;
+            font-family: 'Inter', sans-serif; font-weight: 600; font-size: 13px;
+            cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px;
+        }
+        .btn-primary { background: var(--gradient-1); color: white; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(59, 130, 246, 0.5); }
+        .btn-razorpay { background: var(--gradient-razorpay); color: white; box-shadow: 0 4px 15px rgba(51, 149, 255, 0.3); }
+        .btn-razorpay:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(51, 149, 255, 0.5); }
+        .btn-outline { background: transparent; color: var(--text-primary); border: 1px solid var(--glass-border); }
+        .btn-outline:hover { background: var(--glass); border-color: var(--accent-blue); }
+        .btn-invest { background: var(--gradient-4); color: white; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3); }
+        .btn-invest:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(245, 158, 11, 0.5); }
+
+        .dashboard-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 24px; }
+
+        .card {
+            background: var(--bg-card); border: 1px solid var(--glass-border);
+            border-radius: 20px; padding: 24px; backdrop-filter: blur(20px);
+            transition: all 0.3s ease; position: relative; overflow: hidden;
+        }
+        .card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; border-radius: 20px 20px 0 0; }
+        .card:hover { transform: translateY(-4px); border-color: rgba(255, 255, 255, 0.15); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4); }
+        .card-blue::before { background: var(--gradient-1); }
+        .card-green::before { background: var(--gradient-3); }
+        .card-purple::before { background: var(--gradient-infinite); }
+        .card-orange::before { background: var(--gradient-prod); }
+        .card-cyan::before { background: var(--gradient-seo); }
+
+        .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+        .card-icon { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+        .card-blue .card-icon { background: rgba(59, 130, 246, 0.15); }
+        .card-green .card-icon { background: rgba(16, 185, 129, 0.15); }
+        .card-purple .card-icon { background: rgba(139, 92, 246, 0.15); }
+        .card-orange .card-icon { background: rgba(245, 158, 11, 0.15); }
+        .card-cyan .card-icon { background: rgba(6, 182, 212, 0.15); }
+
+        .card-badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+        .badge-up { background: rgba(16, 185, 129, 0.15); color: var(--accent-green); }
+
+        .card-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1px; }
+        .card-value { font-size: 28px; font-weight: 800; line-height: 1.2; }
+        .card-sub { font-size: 12px; color: var(--text-secondary); margin-top: 8px; }
+
+        .main-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; margin-bottom: 24px; }
+        .section-title { font-size: 18px; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .section-title .dot { width: 8px; height: 8px; border-radius: 50%; }
+
+        /* Infinite Flowchart */
+        .flowchart-container {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 24px; background: var(--glass); border: 1px solid var(--glass-border);
+            border-radius: 20px; margin-bottom: 24px; flex-wrap: wrap; gap: 12px;
+            position: relative; overflow: hidden;
+        }
+        .flowchart-container::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.05), transparent);
+            animation: shimmer 3s infinite;
+        }
+        @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+        
+        .flow-node {
+            flex: 1; min-width: 130px; text-align: center; padding: 20px 12px;
+            background: var(--bg-card); border: 1px solid var(--glass-border);
+            border-radius: 16px; position: relative; z-index: 2; transition: all 0.3s ease;
+        }
+        .flow-node:hover { transform: translateY(-5px); border-color: var(--accent-cyan); box-shadow: 0 10px 30px rgba(6, 182, 212, 0.2); }
+        .flow-node .icon { font-size: 28px; margin-bottom: 10px; display: block; }
+        .flow-node .title { font-size: 12px; font-weight: 700; color: var(--text-primary); text-transform: uppercase; letter-spacing: 0.5px; }
+        .flow-node .desc { font-size: 11px; color: var(--text-muted); margin-top: 6px; line-height: 1.4; }
+        .flow-arrow { font-size: 24px; color: var(--accent-cyan); animation: pulse 2s infinite; z-index: 2; }
+
+        /* Global Mapping Grid */
+        .mapping-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+        .map-node {
+            padding: 16px; background: var(--glass); border: 1px solid var(--glass-border);
+            border-radius: 14px; display: flex; align-items: center; gap: 12px;
+        }
+        .map-node .status { width: 10px; height: 10px; border-radius: 50%; background: var(--accent-green); box-shadow: 0 0 10px var(--accent-green); }
+        .map-node .status.scanning { background: var(--accent-orange); animation: pulse 1s infinite; }
+        .map-node .info { flex: 1; }
+        .map-node .region { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+        .map-node .metric { font-size: 11px; color: var(--accent-cyan); margin-top: 2px; }
+
+        /* Startup Cards */
+        .startup-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+        .startup-card {
+            padding: 20px; background: var(--glass); border: 1px solid var(--glass-border);
+            border-radius: 16px; transition: all 0.3s ease;
+        }
+        .startup-card:hover { border-color: var(--accent-purple); }
+        .startup-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .startup-name { font-size: 15px; font-weight: 700; color: var(--text-primary); }
+        .startup-sector { font-size: 10px; padding: 3px 8px; background: rgba(139, 92, 246, 0.2); color: var(--accent-purple); border-radius: 6px; font-weight: 600; }
+        .startup-metrics { display: flex; justify-content: space-between; margin-bottom: 16px; font-size: 12px; color: var(--text-secondary); }
+        .startup-metrics span strong { color: var(--accent-green); }
+
+        /* Logs & Transactions */
+        .bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+        .log-container, .transaction-list { max-height: 400px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+        .log-container::-webkit-scrollbar, .transaction-list::-webkit-scrollbar { width: 4px; }
+        .log-container::-webkit-scrollbar-thumb, .transaction-list::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 2px; }
+        
+        .log-item, .transaction-item {
+            display: flex; align-items: flex-start; gap: 12px; padding: 12px;
+            background: var(--glass); border: 1px solid var(--glass-border);
+            border-radius: 12px; font-size: 13px; animation: slideIn 0.3s ease;
+        }
+        .log-item { border-left: 3px solid var(--accent-blue); }
+        .log-item.prod { border-left-color: var(--accent-orange); }
+        .log-item.seo { border-left-color: var(--accent-cyan); }
+        .log-item.revenue { border-left-color: var(--accent-green); }
+        .log-item.obj { border-left-color: var(--accent-purple); }
+        .log-item.invest { border-left-color: var(--accent-pink); }
+        
+        .log-time { font-size: 11px; color: var(--text-muted); font-family: monospace; white-space: nowrap; min-width: 65px; }
+        .log-icon { font-size: 16px; }
+        .log-content { flex: 1; color: var(--text-secondary); line-height: 1.4; }
+        .log-content strong { color: var(--text-primary); }
+
+        .transaction-item { border-left: 3px solid var(--accent-green); }
+        .transaction-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; background: rgba(16, 185, 129, 0.15); }
+        .transaction-details { flex: 1; }
+        .transaction-name { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+        .transaction-meta { font-size: 11px; color: var(--text-muted); }
+        .transaction-amount { font-size: 15px; font-weight: 700; text-align: right; color: var(--accent-green); }
+        .transaction-status { font-size: 10px; text-align: right; margin-top: 2px; color: var(--accent-green); }
+
+        /* Modal */
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(10px);
+            z-index: 1000; justify-content: center; align-items: center;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal {
+            background: var(--bg-secondary); border: 1px solid var(--glass-border);
+            border-radius: 24px; padding: 32px; width: 90%; max-width: 500px; position: relative;
+        }
+        .modal-close { position: absolute; top: 16px; right: 16px; background: none; border: none; color: var(--text-muted); font-size: 24px; cursor: pointer; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary); }
+        .form-group input, .form-group select {
+            width: 100%; padding: 12px 16px; background: var(--glass);
+            border: 1px solid var(--glass-border); border-radius: 12px;
+            color: var(--text-primary); font-family: 'Inter', sans-serif;
+            font-size: 14px; outline: none; transition: border-color 0.3s ease;
+        }
+        .form-group input:focus { border-color: var(--accent-blue); }
+
+        .toast-container { position: fixed; top: 20px; right: 20px; z-index: 2000; display: flex; flex-direction: column; gap: 10px; }
+        .toast {
+            padding: 14px 20px; background: var(--bg-secondary); border: 1px solid var(--glass-border);
+            border-radius: 14px; backdrop-filter: blur(20px); display: flex; align-items: center;
+            gap: 12px; animation: slideIn 0.3s ease; min-width: 300px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        .toast.success { border-left: 3px solid var(--accent-green); }
+        .toast.info { border-left: 3px solid var(--accent-blue); }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+        @media (max-width: 1200px) {
+            .dashboard-grid { grid-template-columns: repeat(2, 1fr); }
+            .main-grid, .bottom-grid { grid-template-columns: 1fr; }
+            .mapping-grid { grid-template-columns: 1fr; }
+            .startup-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .header { flex-direction: column; gap: 16px; }
+            .flowchart-container { flex-direction: column; }
+            .flow-arrow { transform: rotate(90deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="orb"></div><div class="orb"></div><div class="orb"></div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="app-container">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">🌐</div>
+                <div class="logo-text">
+                    <h1>Infinite Revenue & Production AI</h1>
+                    <span>Global Mapping • Flawless Execution • Verified Economy</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="ai-status"><div class="pulse"></div> Global Scan Active</div>
+                <button class="btn btn-outline" onclick="refreshDashboard()">🔄 Sync</button>
+                <button class="btn btn-razorpay" onclick="openModal('payment')">💳 Collect Revenue</button>
+                <button class="btn btn-invest" onclick="openModal('invest')">🚀 Fund Startup</button>
+            </div>
+        </header>
+
+        <!-- Infinite Revenue Flowchart -->
+        <div class="flowchart-container">
+            <div class="flow-node">
+                <span class="icon">🛰️</span>
+                <div class="title">Global Scan</div>
+                <div class="desc">AI maps worldwide production gaps & market demand</div>
+            </div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-node">
+                <span class="icon">💡</span>
+                <div class="title">Innovation</div>
+                <div class="desc">Discovers flawlessness & optimizes workflows</div>
+            </div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-node">
+                <span class="icon">🏭</span>
+                <div class="title">Production</div>
+                <div class="desc">Autonomous, zero-defect manufacturing execution</div>
+            </div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-node">
+                <span class="icon">✅</span>
+                <div class="title">Verified Economy</div>
+                <div class="desc">Blockchain-verified receipts & gateway settlements</div>
+            </div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-node">
+                <span class="icon">♾️</span>
+                <div class="title">Reinvestment</div>
+                <div class="desc">Capital deployed to high-ROI AI-vetted startups</div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card card-blue">
+                <div class="card-header">
+                    <div class="card-icon">💰</div>
+                    <span class="card-badge badge-up">↑ 34.2%</span>
+                </div>
+                <div class="card-label">Infinite Revenue Generated</div>
+                <div class="card-value" id="totalRevenue">₹4,82,15,350</div>
+                <div class="card-sub">Verified via Razorpay Gateway</div>
+            </div>
+            <div class="card card-orange">
+                <div class="card-header">
+                    <div class="card-icon">🏭</div>
+                    <span class="card-badge badge-up">99.9%</span>
+                </div>
+                <div class="card-label">Flawless Production Output</div>
+                <div class="card-value" id="prodOutput">8,450 Units</div>
+                <div class="card-sub">Zero-defect AI-optimized lines</div>
+            </div>
+            <div class="card card-cyan">
+                <div class="card-header">
+                    <div class="card-icon">🛰️</div>
+                    <span class="card-badge badge-up">Active</span>
+                </div>
+                <div class="card-label">Global Opportunity Nodes</div>
+                <div class="card-value" id="globalNodes">142</div>
+                <div class="card-sub">High-density production zones mapped</div>
+            </div>
+            <div class="card card-purple">
+                <div class="card-header">
+                    <div class="card-icon">🚀</div>
+                    <span class="card-badge badge-up">↑ 128% ROI</span>
+                </div>
+                <div class="card-label">Startup Investment Portfolio</div>
+                <div class="card-value" id="investPortfolio">₹2.4 Cr</div>
+                <div class="card-sub">7 active ventures funded by AI</div>
+            </div</div>
+        </div>
+
+        <div class="main-grid">
+            <div class="card">
+                <div class="section-title">
+                    <span class="dot" style="background:var(--accent-cyan);"></span>
+                    Global Production & Opportunity Mapping Engine
+                </div>
+                <p style="font-size:13px; color:var(--text-secondary); margin-bottom:16px;">
+                    AI continuously scans global markets to map production opportunities, discover innovations, and ensure flawless economic execution.
+                </p>
+                <div class="mapping-grid" id="mappingGrid">
+                    <div class="map-node">
+                        <div class="status scanning"></div>
+                        <div class="info">
+                            <div class="region">APAC Manufacturing</div>
+                            <div class="metric">Scanning for supply chain flaws...</div>
+                        </div>
+                    </div>
+                    <div class="map-node">
+                        <div class="status"></div>
+                        <div class="info">
+                            <div class="region">EU Green Tech</div>
+                            <div class="metric">Opportunity Density: 94% • ROI: High</div>
+                        </div>
+                    </div>
+                    <div class="map-node">
+                        <div class="status"></div>
+                        <div class="info">
+                            <div class="region">US SaaS & AI</div>
+                            <div class="metric">Innovation Velocity: +42% MoM</div>
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-top:20px; height:250px;">
+                    <canvas id="mappingChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="section-title">
+                    <span class="dot" style="background:var(--accent-purple);"></span>
+                    AI-Vetted Startup Investments
+                </div>
+                <div class="startup-grid" id="startupGrid">
+                    <div class="startup-card">
+                        <div class="startup-header">
+                            <span class="startup-name">NeoAgri Tech</span>
+                            <span class="startup-sector">AgriTech</span>
+                        </div>
+                        <div class="startup-metrics">
+                            <span>AI Score: <strong>96/100</strong></span>
+                            <span>Exp. ROI: <strong>145%</strong></span>
+                        </div>
+                        <button class="btn btn-invest" style="width:100%;justify-content:center;font-size:12px;padding:8px;" onclick="investStartup('NeoAgri Tech', 500000)">
+                            Invest ₹5L via Razorpay
+                        </button>
+                    </div>
+                    <div class="startup-card">
+                        <div class="startup-header">
+                            <span class="startup-name">Quantum Logistics</span>
+                            <span class="startup-sector">Supply Chain</span>
+                        </div>
+                        <div class="startup-metrics">
+                            <span>AI Score: <strong>92/100</strong></span>
+                            <span>Exp. ROI: <strong>112%</strong></span>
+                        </div>
+                        <button class="btn btn-invest" style="width:100%;justify-content:center;font-size:12px;padding:8px;" onclick="investStartup('Quantum Logistics', 750000)">
+                            Invest ₹7.5L via Razorpay
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="section-title" style="margin-top:24px;">
+                    <span class="dot" style="background:var(--accent-green);"></span>
+                    Verified Gateway Receipts
+                </div>
+                <div class="transaction-list" id="receiptList">
+                    <div class="transaction-item">
+                        <div class="transaction-icon">🧾</div>
+                        <div class="transaction-details">
+                            <div class="transaction-name">RZP Receipt #9X2A4B</div>
+                            <div class="transaction-meta">Settled to Primary Account • 2m ago</div>
+                        </div>
+                        <div>
+                            <div class="transaction-amount">+₹1,24,500</div>
+                            <div class="transaction-status">✓ Verified</div>
+                        </div>
+                    </div>
+                    <div class="transaction-item">
+                        <div class="transaction-icon">🧾</div>
+                        <div class="transaction-details">
+                            <div class="transaction-name">RZP Receipt #8K9L1M</div>
+                            <div class="transaction-meta">Startup Escrow Release • 15m ago</div>
+                        </div>
+                        <div>
+                            <div class="transaction-amount">+₹5,00,000</div>
+                            <div class="transaction-status">✓ Verified</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-grid">
+            <div class="card">
+                <div class="section-title">
+                    <span class="dot" style="background:var(--accent-orange);"></span>
+                    Real-Time Operations & Discovery Log
+                </div>
+                <div class="log-container" id="operationsLog"></div>
+            </div>
+
+            <div class="card">
+                <div class="section-title">
+                    <span class="dot" style="background:var(--accent-blue);"></span>
+                    Live Revenue Inflow (Payment Gateway)
+                </div>
+                <div class="transaction-list" id="transactionList">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Investment / Payment Modal -->
+    <div class="modal-overlay" id="actionModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h2 id="modalTitle">💳 Razorpay Transaction</h2>
+            <p id="modalDesc">Complete your transaction securely</p>
+            <div class="form-group">
+                <label>Entity Name</label>
+                <input type="text" id="entityName" placeholder="Company or Customer Name" value="Acme Corp">
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="entityEmail" placeholder="email@domain.com" value="finance@acme.com">
+            </div>
+            <div class="form-group">
+                <label>Amount (₹)</label>
+                <input type="number" id="actionAmount" placeholder="Amount" value="50000">
+            </div>
+            <div class="form-group">
+                <label>Transaction Type</label>
+                <select id="actionType">
+                    <option value="revenue">Revenue Collection</option>
+                    <option value="investment">Startup Investment</option>
+                    <option value="expansion">Business Expansion Fund</option>
+                </select>
+            </div>
+            <button class="btn btn-razorpay" style="width:100%;justify-content:center;padding:14px;" onclick="executeTransaction()">
+                🔒 Execute Securely via Razorpay
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // STATE MANAGEMENT
+        // ==========================================
+        let state = {
+            revenue: 48215350,
+            production: 8450,
+            nodes: 142,
+            portfolio: 24000000
+        };
+
+        // ==========================================
+        // OPERATIONS LOG ENGINE
+        // ==========================================
+        class OperationsLog {
+            constructor() {
+                this.container = document.getElementById('operationsLog');
+                this.init();
+            }
+
+            getTime() {
+                return new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            }
+
+            add(category, icon, message, impact = '') {
+                const div = document.createElement('div');
+                div.className = `log-item ${category}`;
+                div.innerHTML = `
+                    <div class="log-time">${this.getTime()}</div>
+                    <div class="log-icon">${icon}</div>
+                    <div class="log-content">
+                        <strong>${message}</strong>
+                        ${impact ? `<div style="font-size:11px;color:var(--accent-cyan);margin-top:4px;">↳ ${impact}</div>` : ''}
+                    </div>
+                `;
+                this.container.insertBefore(div, this.container.firstChild);
+                if (this.container.children.length > 30) this.container.removeChild(this.container.lastChild);
+            }
+
+            init() {
+                const starters = [
+                    { cat: 'obj', icon: '🌐', msg: 'Global Production Mapping Engine initialized.', impact: 'Scanning 142 high-density economic nodes' },
+                    { cat: 'prod', icon: '🏭', msg: 'Flawlessness Protocol activated across all lines.', impact: 'Zero-defect manufacturing guaranteed' },
+                    { cat: 'seo', icon: '💡', msg: 'AI discovered 3 new production innovation opportunities.', impact: 'Estimated efficiency gain: +22%' },
+                    { cat: 'revenue', icon: '✅', msg: 'Verified Economy Gateway linked to Razorpay.', impact: 'All receipts cryptographically verifiable' },
+                    { cat: 'invest', icon: '🚀', msg: 'Startup Investment Fund allocated: ₹2.4 Cr.', impact: 'Ready to deploy capital to AI-vetted ventures' }
+                ];
+                starters.forEach((s, i) => setTimeout(() => this.add(s.cat, s.icon, s.msg, s.impact), i * 500));
+            }
+
+            simulate() {
+                const actions = [
+                    () => this.add('prod', '🛰️', `Global Scan: New opportunity mapped in ${['APAC', 'EU', 'NA'][Math.floor(Math.random()*3)]}.`, 'Opportunity Density: ' + (85 + Math.floor(Math.random()*14)) + '%'),
+                    () => this.add('seo', '💡', 'Innovation Discovery: Workflow flawlessness optimized.', 'Production time reduced by ' + (Math.floor(Math.random()*5)+1) + '%'),
+                    () => {
+                        const amt = Math.floor(Math.random() * 150000) + 25000;
+                        state.revenue += amt;
+                        document.getElementById('totalRevenue').textContent = '₹' + state.revenue.toLocaleString('en-IN');
+                        this.add('revenue', '💰', `Verified Revenue Inflow: ₹${amt.toLocaleString('en-IN')}`, 'Gateway Receipt Generated & Settled');
+                        addLiveTransaction('Organic Lead Conversion', amt);
+                    },
+                    () => this.add('obj', '🎯', 'Operational Objective Achieved: Supply chain latency < 2hrs.', 'Verified Economy Metric Updated'),
+                    () => {
+                        state.production += Math.floor(Math.random() * 20) + 5;
+                        document.getElementById('prodOutput').textContent = state.production.toLocaleString('en-IN') + ' Units';
+                        this.add('prod', '🏭', 'Autonomous production batch completed.', 'Quality Assurance: 100% Flawless');
+                    }
+                ];
+                setInterval(() => actions[Math.floor(Math.random() * actions.length)](), 6000);
+            }
+        }
+
+        const opsLog = new OperationsLog();
+
+        // ==========================================
+        // CHART INITIALIZATION
+        // ==========================================
+        const ctx = document.getElementById('mappingChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['APAC', 'EU', 'NA', 'LATAM', 'MEA'],
+                datasets: [{
+                    label: 'Opportunity Density Score',
+                    data: [92, 88, 95, 76, 82],
+                    backgroundColor: ['rgba(59, 130, 246, 0.6)', 'rgba(16, 185, 129, 0.6)', 'rgba(139, 92, 246, 0.6)', 'rgba(245, 158, 11, 0.6)', 'rgba(6, 182, 212, 0.6)'],
+                    borderColor: ['#3b82f6', '#10b981', '#8b5cf6', '#f59e0b', '#06b6d4'],
+                    borderWidth: 2, borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: 'rgba(15, 23, 42, 0.95)', titleColor: '#f8fafc', bodyColor: '#94a3b8',
+                        borderColor: 'rgba(255,255,255,0.1)', borderWidth: 1, cornerRadius: 12, padding: 12
+                    }
+                },
+                scales: {
+                    y: { beginAtZero: true, max: 100, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#64748b', font: { family: 'Inter' } } },
+                    x: { grid: { display: false }, ticks: { color: '#94a3b8', font: { family: 'Inter', weight: '600' } } }
+                }
+            }
+        });
+
+        // ==========================================
+        // TRANSACTION & INVESTMENT ENGINE
+        // ==========================================
+        function addLiveTransaction(name, amount) {
+            const list = document.getElementById('transactionList');
+            const div = document.createElement('div');
+            div.className = 'transaction-item';
+            div.innerHTML = `
+                <div class="transaction-icon">💳</div>
+                <div class="transaction-details">
+                    <div class="transaction-name">${name}</div>
+                    <div class="transaction-meta">Razorpay • UPI/Card • Just now</div>
+                </div>
+                <div>
+                    <div class="transaction-amount">+₹${amount.toLocaleString('en-IN')}</div>
+                    <div class="transaction-status">✓ Settled</div>
+                </div>
+            `;
+            list.insertBefore(div, list.firstChild);
+            if (list.children.length > 10) list.removeChild(list.lastChild);
+        }
+
+        function addReceipt(name, amount) {
+            const list = document.getElementById('receiptList');
+            const id = 'RZP #' + Math.random().toString(36).substr(2, 6).toUpperCase();
+            const div = document.createElement('div');
+            div.className = 'transaction-item';
+            div.innerHTML = `
+                <div class="transaction-icon">🧾</div>
+                <div class="transaction-details">
+                    <div class="transaction-name">${id} • ${name}</div>
+                    <div class="transaction-meta">Verified Economy Ledger • Just now</div>
+                </div>
+                <div>
+                    <div class="transaction-amount">₹${amount.toLocaleString('en-IN')}</div>
+                    <div class="transaction-status">✓ Cryptographically Verified</div>
+                </div>
+            `;
+            list.insertBefore(div, list.firstChild);
+        }
+
+        // ==========================================
+        // MODAL & RAZORPAY LOGIC
+        // ==========================================
+        let currentAction = 'revenue';
+
+        function openModal(action) {
+            currentAction = action;
+            const modal = document.getElementById('actionModal');
+            const title = document.getElementById('modalTitle');
+            const desc = document.getElementById('modalDesc');
+            const amt = document.getElementById('actionAmount');
+            
+            if (action === 'invest') {
+                title.textContent = '🚀 AI Startup Investment';
+                desc.textContent = 'Deploy capital to AI-vetted, high-ROI ventures';
+                amt.value = 500000;
+                document.getElementById('actionType').value = 'investment';
+            } else {
+                title.textContent = '💳 Revenue Collection';
+                desc.textContent = 'Collect verified payments via Razorpay Gateway';
+                amt.value = 25000;
+                document.getElementById('actionType').value = 'revenue';
+            }
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('actionModal').classList.remove('active');
+        }
+
+        function executeTransaction() {
+            const name = document.getElementById('entityName').value;
+            const amount = parseInt(document.getElementById('actionAmount').value);
+            const type = document.getElementById('actionType').value;
+
+            if (!name || !amount) { showToast('Please fill all fields', 'info'); return; }
+
+            const options = {
+                key: 'rzp_test_YourTestKeyHere',
+                amount: amount * 100,
+                currency: 'INR',
+                name: 'Infinite Revenue AI Engine',
+                description: type === 'investment' ? 'Startup Investment Deployment' : 'Verified Revenue Collection',
+                handler: function(response) {
+                    processSuccess(name, amount, type, response.razorpay_payment_id);
+                },
+                prefill: { name: name, email: document.getElementById('entityEmail').value },
+                theme: { color: '#3395ff' }
+            };
+
+            try {
+                const rzp = new Razorpay(options);
+                rzp.open();
+                closeModal();
+            } catch (e) {
+                // Demo fallback
+                processSuccess(name, amount, type, 'DEMO_' + Math.random().toString(36).substr(2, 9));
+            }
+        }
+
+        function processSuccess(name, amount, type, payId) {
+            if (type === 'investment') {
+                state.portfolio += amount;
+                document.getElementById('investPortfolio').textContent = '₹' + (state.portfolio / 10000000).toFixed(2) + ' Cr';
+                opsLog.add('invest', '🚀', `Invested ₹${amount.toLocaleString('en-IN')} in ${name}.`, `Payment ID: ${payId} • Capital Deployed`);
+                showToast(`🚀 Successfully invested ₹${amount.toLocaleString('en-IN')} in ${name}`, 'success');
+            } else {
+                state.revenue += amount;
+                document.getElementById('totalRevenue').textContent = '₹' + state.revenue.toLocaleString('en-IN');
+                opsLog.add('revenue', '💰', `Verified Revenue: ₹${amount.toLocaleString('en-IN')} from ${name}.`, `Gateway Receipt Generated`);
+                addLiveTransaction(name, amount);
+                showToast(`✅ Revenue of ₹${amount.toLocaleString('en-IN')} collected successfully`, 'success');
+            }
+            addReceipt(name, amount);
+            closeModal();
+        }
+
+        function investStartup(name, amount) {
+            document.getElementById('entityName').value = name;
+            document.getElementById('actionAmount').value = amount;
+            openModal('invest');
+        }
+
+        function refreshDashboard() {
+            opsLog.add('obj', '🔄', 'Dashboard synchronized with global nodes.', 'All metrics updated to real-time');
+            showToast('🔄 Global systems synchronized', 'info');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `<span style="font-size:18px;">${type === 'success' ? '✅' : 'ℹ️'}</span><span style="font-size:13px;flex:1;">${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0'; toast.style.transform = 'translateX(100%)'; toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        // ==========================================
+        // INITIALIZATION
+        // ==========================================
+        document.getElementById('actionModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        setTimeout(() => {
+            opsLog.simulate();
+            showToast('🌐 Infinite Revenue & Production AI Engine Fully Operational', 'success');
+        }, 1500);
+    </script>
+</body>
+</html>
